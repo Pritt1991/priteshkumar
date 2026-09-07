@@ -57,10 +57,11 @@ const latestArticles = teaserArticles.slice(1);
 
 function cleanExcerpt(excerpt) {
   if (!excerpt) return '';
-  if (excerpt.includes('TODO') || excerpt.includes('internal note') || excerpt.includes('placeholder')) {
-    return "A practical step-by-step guide to replacing raw public IP access on FortiGate firewall management interfaces with a trusted FQDN and Let's Encrypt SSL certificate.";
-  }
-  return excerpt;
+  return excerpt
+    .replace(/\[?TODO:?.*?\]?/gi, '')
+    .replace(/\[?internal note:?.*?\]?/gi, '')
+    .replace(/\[?placeholder:?.*?\]?/gi, '')
+    .trim();
 }
 ---
 
