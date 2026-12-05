@@ -8,47 +8,7 @@ import { formatDate } from '../lib/utils.js';
 
 import { Image } from 'astro:assets';
 import priteshImg from '../pritesh.jpg';
-import { Server, ShieldCheck, Cloud, Activity, ClipboardCheck, Sparkles, X, Info } from '@lucide/astro';
-
-const icons = [Server, ShieldCheck, Cloud, Activity, ClipboardCheck];
-
-const cardPalettes = [
-  {
-    border: 'border-t-sky-500',
-    iconText: 'text-sky-500 dark:text-sky-400',
-    iconBg: 'bg-sky-500/10 border-sky-500/20 group-hover:bg-sky-500/20',
-    hoverBorder: 'hover:border-sky-400/80 hover:shadow-sky-500/10',
-    watermark: 'text-sky-500/10 dark:text-sky-400/10 group-hover:text-sky-500/20',
-  },
-  {
-    border: 'border-t-emerald-500',
-    iconText: 'text-emerald-500 dark:text-emerald-400',
-    iconBg: 'bg-emerald-500/10 border-emerald-500/20 group-hover:bg-emerald-500/20',
-    hoverBorder: 'hover:border-emerald-400/80 hover:shadow-emerald-500/10',
-    watermark: 'text-emerald-500/10 dark:text-emerald-400/10 group-hover:text-emerald-500/20',
-  },
-  {
-    border: 'border-t-indigo-500',
-    iconText: 'text-indigo-500 dark:text-indigo-400',
-    iconBg: 'bg-indigo-500/10 border-indigo-500/20 group-hover:bg-indigo-500/20',
-    hoverBorder: 'hover:border-indigo-400/80 hover:shadow-indigo-500/10',
-    watermark: 'text-indigo-500/10 dark:text-indigo-400/10 group-hover:text-indigo-500/20',
-  },
-  {
-    border: 'border-t-amber-500',
-    iconText: 'text-amber-500 dark:text-amber-400',
-    iconBg: 'bg-amber-500/10 border-amber-500/20 group-hover:bg-amber-500/20',
-    hoverBorder: 'hover:border-amber-400/80 hover:shadow-amber-500/10',
-    watermark: 'text-amber-500/10 dark:text-amber-400/10 group-hover:text-amber-500/20',
-  },
-  {
-    border: 'border-t-purple-500',
-    iconText: 'text-purple-500 dark:text-purple-400',
-    iconBg: 'bg-purple-500/10 border-purple-500/20 group-hover:bg-purple-500/20',
-    hoverBorder: 'hover:border-purple-400/80 hover:shadow-purple-500/10',
-    watermark: 'text-purple-500/10 dark:text-purple-400/10 group-hover:text-purple-500/20',
-  },
-];
+import { X, Info } from '@lucide/astro';
 
 const articles = await getArticles();
 const teaserArticles = articles.slice(0, 3);
@@ -69,7 +29,7 @@ function cleanExcerpt(excerpt) {
   <Nav />
   <main class="flex-1">
     <!-- Hero Section -->
-    <section class="py-16 sm:py-24 bg-canvas text-ink">
+    <section class="py-16 sm:py-24 text-ink">
       <div class="max-w-[1160px] mx-auto px-6 sm:px-10 text-center animate-fade-in-up motion-reduce:animate-none">
         <!-- Mono Kicker -->
         <p class="font-mono text-xs sm:text-[13px] uppercase tracking-[0.14em] text-brass mb-8">
@@ -103,63 +63,60 @@ function cleanExcerpt(excerpt) {
     </section>
 
     <!-- Introduction Section -->
-    <section class="pt-12 pb-6 border-t border-primary-200/60 dark:border-primary-800/60 relative">
-      <div class="max-w-6xl mx-auto px-6">
-        <div class="max-w-[620px]">
-          <p class="font-sans font-normal tracking-wide text-base sm:text-lg md:text-xl text-balance text-primary-800 dark:text-primary-200 leading-relaxed">
-            My work sits at the intersection of <span class="font-semibold bg-gradient-to-r from-sky-400 via-cyan-400 to-sky-400 bg-clip-text text-transparent">infrastructure, networking, security, cloud, and IT operations</span>. I like solving practical problems and making complex infrastructure understandable.
+    <section class="py-16 sm:py-24 border-t border-line">
+      <div class="max-w-[1160px] mx-auto px-6 sm:px-10">
+        <div class="max-w-[780px]">
+          <p class="font-sans font-normal text-[22px] sm:text-2xl text-ink-2 leading-[1.6] text-balance">
+            My work sits at the intersection of <span class="text-ink font-medium">infrastructure, networking, security, cloud, and IT operations</span>. I like solving practical problems and making complex infrastructure understandable.
           </p>
         </div>
       </div>
     </section>
 
-    <!-- Expertise & Ventures Grid ("What I Work With") -->
-    <section class="pt-6 pb-6 relative">
-      <div class="max-w-6xl mx-auto px-6">
-        <div class="flex items-center gap-3 mb-10">
-          <div class="h-px w-8 bg-sky-500"></div>
-          <h2 class="text-xs font-mono font-bold text-sky-500 dark:text-sky-400 tracking-widest uppercase">What I Work With</h2>
+    <!-- What I Work With Section -->
+    <section class="py-16 sm:py-24 border-t border-line">
+      <div class="max-w-[1160px] mx-auto px-6 sm:px-10">
+        <div class="mb-12">
+          <p class="font-mono text-xs sm:text-[13px] text-brass tracking-[0.14em] uppercase mb-3">Expertise</p>
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+            <h2 class="font-serif font-medium text-[36px] sm:text-[52px] leading-[1.05] text-ink">
+              What I work <em class="italic text-brass">with</em>
+            </h2>
+            <p class="font-sans text-[17px] text-ink-2 max-w-md leading-[1.6]">
+              Five core disciplines across enterprise infrastructure, perimeter security, cloud, and IT governance.
+            </p>
+          </div>
         </div>
-        
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-          {expertise.map((item, idx) => {
-            const IconComponent = icons[idx] || Server;
-            const palette = cardPalettes[idx % cardPalettes.length];
-            return (
-              <div class={`relative overflow-hidden bg-primary-100/80 dark:bg-primary-900/60 border border-primary-200/60 dark:border-primary-800/60 border-t-4 ${palette.border} backdrop-blur-md rounded-2xl p-6 shadow-sm transition-all duration-300 hover:-translate-y-1.5 motion-reduce:hover:translate-y-0 ${palette.hoverBorder} hover:shadow-xl group flex flex-col justify-between`}>
-                <!-- Watermark Number -->
-                <span class={`absolute top-2 right-4 font-mono text-6xl font-black ${palette.watermark} select-none pointer-events-none transition-colors`}>
-                  0{idx + 1}
-                </span>
-                <div class="relative z-10">
-                  <div class={`p-3 rounded-xl ${palette.iconBg} w-max mb-4 transition-colors`}>
-                    <IconComponent class={`w-5 h-5 ${palette.iconText}`} />
-                  </div>
-                  <h3 class="text-xl font-bold text-primary-900 dark:text-primary-100 mb-3 group-hover:text-sky-400 transition-colors">
-                    {item.title}
-                  </h3>
-                  <p class="text-sm text-primary-600 dark:text-primary-400 leading-relaxed">
-                    {item.description}
-                  </p>
-                </div>
-              </div>
-            );
-          })}
+
+        <div class="border-t border-line">
+          {expertise.map((item, idx) => (
+            <div class="py-6 sm:py-8 border-b border-line grid grid-cols-1 md:grid-cols-12 gap-3 md:gap-8 items-baseline">
+              <span class="md:col-span-2 font-mono text-xs sm:text-[13px] tracking-[0.14em] text-brass">
+                0{idx + 1}
+              </span>
+              <h3 class="md:col-span-4 font-serif font-medium text-[28px] sm:text-[32px] leading-[1.15] text-ink">
+                {item.title}
+              </h3>
+              <p class="md:col-span-6 font-sans text-[17px] text-muted leading-[1.6]">
+                {item.description}
+              </p>
+            </div>
+          ))}
         </div>
       </div>
     </section>
 
     <!-- About + Career Timeline Section -->
-    <section id="about" class="pt-6 pb-12 border-t border-primary-200/60 dark:border-primary-800/60 relative">
-      <div class="max-w-6xl mx-auto px-6">
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-12">
+    <section id="about" class="py-16 sm:py-24 border-t border-line">
+      <div class="max-w-[1160px] mx-auto px-6 sm:px-10">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-12 lg:gap-16">
           <!-- About -->
           <div>
-            <div class="flex items-center gap-3 mb-6">
-              <div class="h-px w-8 bg-sky-500"></div>
-              <h2 class="text-xs font-mono font-bold text-sky-500 dark:text-sky-400 tracking-widest uppercase">About</h2>
-            </div>
-            <div class="space-y-5 font-sans font-normal text-sm sm:text-base text-primary-700 dark:text-primary-300 leading-relaxed">
+            <p class="font-mono text-xs sm:text-[13px] text-brass tracking-[0.14em] uppercase mb-6">About</p>
+            <blockquote class="font-serif font-medium text-[28px] sm:text-[34px] leading-[1.2] text-ink mb-6">
+              “The best infrastructure is the kind nobody notices — because it just works.”
+            </blockquote>
+            <div class="space-y-5 font-sans font-normal text-[17px] sm:text-[18px] text-ink-2 leading-[1.7]">
               <p>I approach technology with a practical mindset - systems should work reliably, securely, and transparently. Over 14 years, I've learned that the best infrastructure is the kind nobody notices because it just works.</p>
               <p>I'm currently deepening my expertise in cloud security architecture and zero-trust networking. I believe in continuous learning and sharing what I discover along the way.</p>
             </div>
@@ -167,79 +124,65 @@ function cleanExcerpt(excerpt) {
 
           <!-- Career Timeline -->
           <div>
-            <div class="flex items-center gap-3 mb-6">
-              <div class="h-px w-8 bg-sky-500"></div>
-              <h2 class="text-xs font-mono font-bold text-sky-500 dark:text-sky-400 tracking-widest uppercase">Career</h2>
-            </div>
-            
-            <div class="bg-primary-100/80 dark:bg-primary-900/60 border border-primary-200/60 dark:border-primary-800/60 backdrop-blur-md rounded-2xl p-6 shadow-sm">
-              <div class="border-l-2 border-sky-500/30 ml-2.5 pl-6 space-y-6 relative">
-                {career.map((job, idx) => (
-                  <div class="relative group">
-                    <!-- Node Icon -->
-                    <div class:list={[
-                      'absolute -left-[31px] top-1.5 h-3.5 w-3.5 rounded-full transition-transform duration-300 group-hover:scale-125',
-                      idx === 0
-                        ? 'bg-sky-500 ring-4 ring-sky-500/20 shadow-sm shadow-sky-500 animate-pulse motion-reduce:animate-none'
-                        : 'bg-primary-400 dark:bg-primary-700'
-                    ]}></div>
-                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1">
-                      {idx === 0 ? (
-                        <button
-                          type="button"
-                          id="seeds-fincap-trigger"
-                          onclick="openSeedsModal(this)"
-                          class="font-sans font-bold text-primary-900 dark:text-primary-100 text-sm sm:text-base group-hover:text-sky-400 hover:text-sky-400 hover:underline decoration-sky-400/50 transition-colors flex items-center gap-1.5 text-left focus:outline-none focus:ring-2 focus:ring-sky-400/50 rounded-md cursor-pointer"
-                          aria-haspopup="dialog"
-                          aria-controls="seeds-fincap-modal"
-                        >
-                          <span>{job.company}</span>
-                          <Info class="w-4 h-4 text-sky-400 opacity-80 group-hover:opacity-100 flex-shrink-0" />
-                        </button>
-                      ) : idx === 1 ? (
-                        <button
-                          type="button"
-                          id="mascallnet-trigger"
-                          onclick="openMascallnetModal(this)"
-                          class="font-sans font-bold text-primary-900 dark:text-primary-100 text-sm sm:text-base group-hover:text-sky-400 hover:text-sky-400 hover:underline decoration-sky-400/50 transition-colors flex items-center gap-1.5 text-left focus:outline-none focus:ring-2 focus:ring-sky-400/50 rounded-md cursor-pointer"
-                          aria-haspopup="dialog"
-                          aria-controls="mascallnet-modal"
-                        >
-                          <span>{job.company}</span>
-                          <Info class="w-4 h-4 text-sky-400 opacity-80 group-hover:opacity-100 flex-shrink-0" />
-                        </button>
-                      ) : idx === 2 ? (
-                        <button
-                          type="button"
-                          id="satya-trigger"
-                          onclick="openSatyaModal(this)"
-                          class="font-sans font-bold text-primary-900 dark:text-primary-100 text-sm sm:text-base group-hover:text-sky-400 hover:text-sky-400 hover:underline decoration-sky-400/50 transition-colors flex items-center gap-1.5 text-left focus:outline-none focus:ring-2 focus:ring-sky-400/50 rounded-md cursor-pointer"
-                          aria-haspopup="dialog"
-                          aria-controls="satya-modal"
-                        >
-                          <span>{job.company}</span>
-                          <Info class="w-4 h-4 text-sky-400 opacity-80 group-hover:opacity-100 flex-shrink-0" />
-                        </button>
-                      ) : (
-                        <button
-                          type="button"
-                          id="onicra-trigger"
-                          onclick="openOnicraModal(this)"
-                          class="font-sans font-bold text-primary-900 dark:text-primary-100 text-sm sm:text-base group-hover:text-sky-400 hover:text-sky-400 hover:underline decoration-sky-400/50 transition-colors flex items-center gap-1.5 text-left focus:outline-none focus:ring-2 focus:ring-sky-400/50 rounded-md cursor-pointer"
-                          aria-haspopup="dialog"
-                          aria-controls="onicra-modal"
-                        >
-                          <span>{job.company}</span>
-                          <Info class="w-4 h-4 text-sky-400 opacity-80 group-hover:opacity-100 flex-shrink-0" />
-                        </button>
-                      )}
-                      <span class="font-mono text-xs text-sky-600 dark:text-sky-400 bg-sky-500/10 border border-sky-500/20 px-2.5 py-0.5 rounded-full w-max">
-                        {job.years}
-                      </span>
-                    </div>
-                  </div>
-                ))}
-              </div>
+            <p class="font-mono text-xs sm:text-[13px] text-brass tracking-[0.14em] uppercase mb-6">Career</p>
+
+            <div class="border-t border-line">
+              {career.map((job, idx) => (
+                <div class="py-5 border-b border-line flex flex-col sm:flex-row sm:items-center justify-between gap-2 group">
+                  {idx === 0 ? (
+                    <button
+                      type="button"
+                      id="seeds-fincap-trigger"
+                      onclick="openSeedsModal(this)"
+                      class="font-sans font-medium text-ink text-base sm:text-[17px] hover:text-brass transition-colors flex items-center gap-2 text-left focus:outline-none focus:ring-2 focus:ring-brass/50 rounded cursor-pointer"
+                      aria-haspopup="dialog"
+                      aria-controls="seeds-fincap-modal"
+                    >
+                      <span>{job.company}</span>
+                      <Info class="w-4 h-4 text-muted group-hover:text-brass transition-colors flex-shrink-0" />
+                    </button>
+                  ) : idx === 1 ? (
+                    <button
+                      type="button"
+                      id="mascallnet-trigger"
+                      onclick="openMascallnetModal(this)"
+                      class="font-sans font-medium text-ink text-base sm:text-[17px] hover:text-brass transition-colors flex items-center gap-2 text-left focus:outline-none focus:ring-2 focus:ring-brass/50 rounded cursor-pointer"
+                      aria-haspopup="dialog"
+                      aria-controls="mascallnet-modal"
+                    >
+                      <span>{job.company}</span>
+                      <Info class="w-4 h-4 text-muted group-hover:text-brass transition-colors flex-shrink-0" />
+                    </button>
+                  ) : idx === 2 ? (
+                    <button
+                      type="button"
+                      id="satya-trigger"
+                      onclick="openSatyaModal(this)"
+                      class="font-sans font-medium text-ink text-base sm:text-[17px] hover:text-brass transition-colors flex items-center gap-2 text-left focus:outline-none focus:ring-2 focus:ring-brass/50 rounded cursor-pointer"
+                      aria-haspopup="dialog"
+                      aria-controls="satya-modal"
+                    >
+                      <span>{job.company}</span>
+                      <Info class="w-4 h-4 text-muted group-hover:text-brass transition-colors flex-shrink-0" />
+                    </button>
+                  ) : (
+                    <button
+                      type="button"
+                      id="onicra-trigger"
+                      onclick="openOnicraModal(this)"
+                      class="font-sans font-medium text-ink text-base sm:text-[17px] hover:text-brass transition-colors flex items-center gap-2 text-left focus:outline-none focus:ring-2 focus:ring-brass/50 rounded cursor-pointer"
+                      aria-haspopup="dialog"
+                      aria-controls="onicra-modal"
+                    >
+                      <span>{job.company}</span>
+                      <Info class="w-4 h-4 text-muted group-hover:text-brass transition-colors flex-shrink-0" />
+                    </button>
+                  )}
+                  <span class="font-mono text-xs tracking-[0.14em] text-muted uppercase w-max">
+                    {job.years}
+                  </span>
+                </div>
+              ))}
             </div>
           </div>
         </div>
@@ -247,69 +190,73 @@ function cleanExcerpt(excerpt) {
     </section>
 
     <!-- Blog Teaser Section -->
-    <section class="pt-6 pb-6 border-t border-primary-200/60 dark:border-primary-800/60 relative">
-      <div class="max-w-6xl mx-auto px-6">
-        <div class="flex items-center justify-between mb-8">
-          <div class="flex items-center gap-3">
-            <div class="h-px w-8 bg-sky-500"></div>
-            <h2 class="text-xs font-mono font-bold text-sky-500 dark:text-sky-400 tracking-widest uppercase">From the Blog</h2>
+    <section class="py-16 sm:py-24 border-t border-line">
+      <div class="max-w-[1160px] mx-auto px-6 sm:px-10">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-12">
+          <div>
+            <p class="font-mono text-xs sm:text-[13px] text-brass tracking-[0.14em] uppercase mb-3">From the Blog</p>
+            <h2 class="font-serif font-medium text-[36px] sm:text-[52px] leading-[1.05] text-ink">
+              Latest <em class="italic text-brass">writing</em>
+            </h2>
           </div>
-          <a href="/blog" class="text-sm font-semibold text-sky-500 hover:text-sky-400 transition-colors flex items-center gap-1 group">
-            View all articles <span class="group-hover:translate-x-1 transition-transform">→</span>
+          <a href="/blog" class="font-sans text-[15px] font-medium text-ink-2 hover:text-brass transition-colors inline-flex items-center gap-1.5 group w-max">
+            All articles <span class="group-hover:translate-x-1 transition-transform">→</span>
           </a>
         </div>
 
         {teaserArticles.length === 0 ? (
-          <p class="text-primary-500 dark:text-primary-400">Articles coming soon.</p>
+          <p class="text-muted text-[17px]">Articles coming soon.</p>
         ) : (
           <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
             {featuredArticle && (
-              <article class="bg-primary-100/50 dark:bg-primary-900/40 border border-primary-200/60 dark:border-primary-800/60 backdrop-blur-md rounded-2xl p-5 hover:border-sky-400/50 hover:shadow-xl transition-all duration-300 group cursor-pointer flex flex-col justify-between" onclick={`window.location.href='/blog/${featuredArticle.slug}'`}>
+              <article class="bg-surface border border-line rounded p-5 transition-colors duration-200 group cursor-pointer flex flex-col justify-between" onclick={`window.location.href='/blog/${featuredArticle.slug}'`}>
                 <div>
-                  <div class="aspect-[16/10] bg-primary-200 dark:bg-primary-800 rounded-xl mb-4 overflow-hidden relative">
+                  <div class="aspect-[4/3] bg-surface-2 border border-line rounded mb-5 overflow-hidden">
                     {featuredArticle.featuredImage ? (
                       <img
                         src={featuredArticle.featuredImage}
                         alt={featuredArticle.title}
-                        class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                        class="w-full h-full object-cover"
                         loading="lazy"
                       />
                     ) : (
-                      <div class="w-full h-full bg-gradient-to-br from-sky-500/20 via-primary-800 to-primary-900 group-hover:scale-105 transition-transform duration-500 flex items-center justify-center">
-                        <span class="font-mono text-xs text-sky-400">Pritesh Kumar</span>
+                      <div class="w-full h-full bg-surface-2 flex items-center justify-center">
+                        <span class="font-mono text-xs tracking-[0.14em] uppercase text-muted">Pritesh Kumar</span>
                       </div>
                     )}
                   </div>
-                  <span class="font-mono text-xs font-semibold text-sky-500 dark:text-sky-400 uppercase tracking-wider bg-sky-500/10 border border-sky-500/20 px-2.5 py-0.5 rounded-md inline-block mb-2">Featured</span>
-                  <h3 class="text-lg font-bold text-primary-900 dark:text-primary-100 group-hover:text-sky-400 transition-colors leading-snug">
+                  <p class="font-mono text-xs text-brass uppercase tracking-[0.14em] mb-2">
+                    {featuredArticle.category || 'Featured'}
+                  </p>
+                  <h3 class="font-serif font-medium text-xl text-ink group-hover:text-brass transition-colors leading-snug mb-2">
                     {featuredArticle.title}
                   </h3>
-                  <p class="text-sm text-primary-600 dark:text-primary-400 mt-2 line-clamp-2">{cleanExcerpt(featuredArticle.excerpt)}</p>
+                  <p class="font-sans text-sm text-muted leading-relaxed line-clamp-2">{cleanExcerpt(featuredArticle.excerpt)}</p>
                 </div>
               </article>
             )}
             {latestArticles.map(article => (
-              <article class="bg-primary-100/50 dark:bg-primary-900/40 border border-primary-200/60 dark:border-primary-800/60 backdrop-blur-md rounded-2xl p-5 hover:border-sky-400/50 hover:shadow-xl transition-all duration-300 group cursor-pointer flex flex-col justify-between" onclick={`window.location.href='/blog/${article.slug}'`}>
+              <article class="bg-surface border border-line rounded p-5 transition-colors duration-200 group cursor-pointer flex flex-col justify-between" onclick={`window.location.href='/blog/${article.slug}'`}>
                 <div>
-                  <div class="aspect-[16/10] bg-primary-200 dark:bg-primary-800 rounded-xl mb-4 overflow-hidden relative">
+                  <div class="aspect-[4/3] bg-surface-2 border border-line rounded mb-5 overflow-hidden">
                     {article.featuredImage ? (
                       <img
                         src={article.featuredImage}
                         alt={article.title}
-                        class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                        class="w-full h-full object-cover"
                         loading="lazy"
                       />
                     ) : (
-                      <div class="w-full h-full bg-gradient-to-br from-primary-800 to-primary-950 group-hover:scale-105 transition-transform duration-500 flex items-center justify-center">
-                        <span class="font-mono text-xs text-primary-400">Blog Article</span>
+                      <div class="w-full h-full bg-surface-2 flex items-center justify-center">
+                        <span class="font-mono text-xs tracking-[0.14em] uppercase text-muted">Blog Article</span>
                       </div>
                     )}
                   </div>
-                  <span class="font-mono text-xs font-medium text-primary-500 dark:text-primary-400 uppercase tracking-wide inline-block mb-2">{article.category || 'Article'}</span>
-                  <h3 class="text-lg font-bold text-primary-900 dark:text-primary-100 group-hover:text-sky-400 transition-colors leading-snug">
+                  <p class="font-mono text-xs text-brass uppercase tracking-[0.14em] mb-2">{article.category || 'Article'}</p>
+                  <h3 class="font-serif font-medium text-xl text-ink group-hover:text-brass transition-colors leading-snug mb-2">
                     {article.title}
                   </h3>
-                  <p class="text-sm text-primary-600 dark:text-primary-400 mt-2 line-clamp-2">{cleanExcerpt(article.excerpt)}</p>
+                  <p class="font-sans text-sm text-muted leading-relaxed line-clamp-2">{cleanExcerpt(article.excerpt)}</p>
                 </div>
               </article>
             ))}
@@ -319,60 +266,35 @@ function cleanExcerpt(excerpt) {
     </section>
 
     <!-- Contact Section -->
-    <section class="pt-6 pb-16 border-t border-primary-200/60 dark:border-primary-800/60 relative">
-      <div class="max-w-6xl mx-auto px-6">
-        <h2 class="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight mb-8 text-primary-900 dark:text-primary-100">
-          Let's Talk <span class="bg-gradient-to-r from-sky-400 via-cyan-400 to-sky-400 bg-clip-text text-transparent">Technology.</span>
+    <section class="py-16 sm:py-24 border-t border-line">
+      <div class="max-w-[1160px] mx-auto px-6 sm:px-10 text-center">
+        <p class="font-mono text-xs sm:text-[13px] text-brass tracking-[0.14em] uppercase mb-4">Contact</p>
+        <h2 class="font-serif font-medium text-[36px] sm:text-[52px] leading-[1.05] text-ink mb-10">
+          Let's talk <em class="italic text-brass">technology.</em>
         </h2>
-        
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+
+        <div class="flex flex-wrap items-center justify-center gap-4">
+          <a
+            href={`mailto:${site.author.email}`}
+            class="px-6 py-3.5 rounded-full border border-line-strong text-ink text-[15px] font-medium hover:border-ink transition-colors duration-200"
+          >
+            Email · {site.author.email}
+          </a>
           <a
             href={site.author.whatsapp}
             target="_blank"
             rel="noopener noreferrer"
-            class="p-6 bg-primary-100/60 dark:bg-primary-900/40 border border-primary-200/60 dark:border-primary-800/60 backdrop-blur-md rounded-2xl hover:border-emerald-400/50 hover:shadow-xl transition-all group"
+            class="px-6 py-3.5 rounded-full border border-line-strong text-ink text-[15px] font-medium hover:border-ink transition-colors duration-200"
           >
-            <div class="flex items-center gap-3 mb-3">
-              <div class="p-2 rounded-lg bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
-                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
-                  <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
-                </svg>
-              </div>
-              <span class="font-bold text-primary-900 dark:text-primary-100">WhatsApp</span>
-            </div>
-            <p class="text-primary-500 dark:text-primary-400 text-sm font-mono group-hover:text-emerald-400 transition-colors">{site.author.whatsappNumber}</p>
+            WhatsApp · {site.author.whatsappNumber}
           </a>
-
-          <a
-            href={`mailto:${site.author.email}`}
-            class="p-6 bg-primary-100/60 dark:bg-primary-900/40 border border-primary-200/60 dark:border-primary-800/60 backdrop-blur-md rounded-2xl hover:border-sky-400/50 hover:shadow-xl transition-all group"
-          >
-            <div class="flex items-center gap-3 mb-3">
-              <div class="p-2 rounded-lg bg-sky-500/10 text-sky-400 border border-sky-500/20">
-                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
-                </svg>
-              </div>
-              <span class="font-bold text-primary-900 dark:text-primary-100">Email</span>
-            </div>
-            <p class="text-primary-500 dark:text-primary-400 text-sm font-mono group-hover:text-sky-400 transition-colors">{site.author.email}</p>
-          </a>
-
           <a
             href={site.author.linkedin}
             target="_blank"
             rel="noopener noreferrer"
-            class="p-6 bg-primary-100/60 dark:bg-primary-900/40 border border-primary-200/60 dark:border-primary-800/60 backdrop-blur-md rounded-2xl hover:border-sky-400/50 hover:shadow-xl transition-all group"
+            class="px-6 py-3.5 rounded-full bg-brass text-on-brass text-[15px] font-medium hover:bg-brass-hover transition-colors duration-200"
           >
-            <div class="flex items-center gap-3 mb-3">
-              <div class="p-2 rounded-lg bg-sky-500/10 text-sky-400 border border-sky-500/20">
-                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
-                  <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
-                </svg>
-              </div>
-              <span class="font-bold text-primary-900 dark:text-primary-100">LinkedIn</span>
-            </div>
-            <p class="text-primary-500 dark:text-primary-400 text-sm font-mono group-hover:text-sky-400 transition-colors">Connect on LinkedIn</p>
+            Connect on LinkedIn
           </a>
         </div>
       </div>
@@ -382,22 +304,22 @@ function cleanExcerpt(excerpt) {
   <!-- Seeds Fincap Career Details Modal -->
   <dialog
     id="seeds-fincap-modal"
-    class="w-[92vw] max-w-2xl max-h-[85vh] overflow-y-auto bg-primary-900/95 dark:bg-primary-950/95 text-primary-100 border border-primary-700/80 rounded-2xl p-6 sm:p-8 backdrop-blur-xl shadow-2xl backdrop:bg-slate-950/80 backdrop:backdrop-blur-sm m-auto"
+    class="w-[92vw] max-w-2xl max-h-[85vh] overflow-y-auto bg-surface text-ink border border-line rounded p-6 sm:p-8 backdrop:bg-black/75 backdrop:backdrop-blur-sm m-auto"
   >
     <!-- Header -->
-    <div class="flex items-start justify-between gap-4 pb-4 mb-4 border-b border-primary-800">
+    <div class="flex items-start justify-between gap-4 pb-4 mb-5 border-b border-line">
       <div>
-        <span class="font-mono text-xs font-semibold text-sky-400 uppercase tracking-wider bg-sky-500/10 border border-sky-500/20 px-2.5 py-0.5 rounded-full inline-block mb-2">
+        <span class="font-mono text-xs text-brass uppercase tracking-[0.14em] inline-block mb-2">
           Seeds Fincap Private Limited · 2021–Present
         </span>
-        <h3 class="text-xl sm:text-2xl font-bold text-white leading-snug">
+        <h3 class="font-serif text-xl sm:text-2xl font-medium text-ink leading-snug">
           IT Infrastructure, Cybersecurity &amp; Cloud Leadership
         </h3>
       </div>
       <button
         type="button"
         onclick="closeSeedsModal()"
-        class="p-2 text-primary-400 hover:text-sky-400 hover:bg-sky-500/10 rounded-lg transition-colors flex-shrink-0 cursor-pointer"
+        class="p-2 text-muted hover:text-brass rounded transition-colors flex-shrink-0 cursor-pointer"
         aria-label="Close modal"
       >
         <X class="w-5 h-5" />
@@ -405,38 +327,38 @@ function cleanExcerpt(excerpt) {
     </div>
 
     <!-- Body Content -->
-    <div class="space-y-4 text-sm sm:text-base text-primary-200 leading-relaxed">
-      <p class="text-primary-300 font-medium">
+    <div class="space-y-4 text-sm sm:text-base text-ink-2 leading-relaxed">
+      <p class="text-ink font-medium">
         I lead the organization's IT infrastructure, cybersecurity, compliance, and cloud operations, with responsibility for building secure, reliable, and scalable technology environments.
       </p>
 
-      <ul class="space-y-3 text-primary-300">
+      <ul class="space-y-3 text-ink-2">
         <li class="flex items-start gap-3">
-          <span class="text-sky-400 font-bold text-base leading-none mt-1">▸</span>
+          <span class="text-brass font-bold text-base leading-none mt-1">▸</span>
           <span>Own end to end IT infrastructure, networking, cybersecurity, compliance, and cloud operations.</span>
         </li>
         <li class="flex items-start gap-3">
-          <span class="text-sky-400 font-bold text-base leading-none mt-1">▸</span>
+          <span class="text-brass font-bold text-base leading-none mt-1">▸</span>
           <span>Architect and secure enterprise networks using FortiGate firewalls, VPNs, network segmentation, and access controls.</span>
         </li>
         <li class="flex items-start gap-3">
-          <span class="text-sky-400 font-bold text-base leading-none mt-1">▸</span>
+          <span class="text-brass font-bold text-base leading-none mt-1">▸</span>
           <span>Lead AWS operations covering identity and access management, security hardening, cost optimization, availability, and governance.</span>
         </li>
         <li class="flex items-start gap-3">
-          <span class="text-sky-400 font-bold text-base leading-none mt-1">▸</span>
+          <span class="text-brass font-bold text-base leading-none mt-1">▸</span>
           <span>Drive ISMS and information security compliance, including risk assessments, audits, control implementation, and remediation.</span>
         </li>
         <li class="flex items-start gap-3">
-          <span class="text-sky-400 font-bold text-base leading-none mt-1">▸</span>
+          <span class="text-brass font-bold text-base leading-none mt-1">▸</span>
           <span>Govern IT asset lifecycle, procurement, vendor management, SLA performance, and branch infrastructure.</span>
         </li>
         <li class="flex items-start gap-3">
-          <span class="text-sky-400 font-bold text-base leading-none mt-1">▸</span>
+          <span class="text-brass font-bold text-base leading-none mt-1">▸</span>
           <span>Lead cross functional teams and technology partners from planning and implementation through successful delivery.</span>
         </li>
         <li class="flex items-start gap-3">
-          <span class="text-sky-400 font-bold text-base leading-none mt-1">▸</span>
+          <span class="text-brass font-bold text-base leading-none mt-1">▸</span>
           <span>Manage critical IT and security escalations through structured incident response, root cause analysis, and long term corrective actions.</span>
         </li>
       </ul>
@@ -446,22 +368,22 @@ function cleanExcerpt(excerpt) {
   <!-- Mascallnet India Career Details Modal -->
   <dialog
     id="mascallnet-modal"
-    class="w-[92vw] max-w-2xl max-h-[85vh] overflow-y-auto bg-primary-900/95 dark:bg-primary-950/95 text-primary-100 border border-primary-700/80 rounded-2xl p-6 sm:p-8 backdrop-blur-xl shadow-2xl backdrop:bg-slate-950/80 backdrop:backdrop-blur-sm m-auto"
+    class="w-[92vw] max-w-2xl max-h-[85vh] overflow-y-auto bg-surface text-ink border border-line rounded p-6 sm:p-8 backdrop:bg-black/75 backdrop:backdrop-blur-sm m-auto"
   >
     <!-- Header -->
-    <div class="flex items-start justify-between gap-4 pb-4 mb-4 border-b border-primary-800">
+    <div class="flex items-start justify-between gap-4 pb-4 mb-5 border-b border-line">
       <div>
-        <span class="font-mono text-xs font-semibold text-sky-400 uppercase tracking-wider bg-sky-500/10 border border-sky-500/20 px-2.5 py-0.5 rounded-full inline-block mb-2">
+        <span class="font-mono text-xs text-brass uppercase tracking-[0.14em] inline-block mb-2">
           Mascallnet India Pvt Ltd · 2019–2021
         </span>
-        <h3 class="text-xl sm:text-2xl font-bold text-white leading-snug">
+        <h3 class="font-serif text-xl sm:text-2xl font-medium text-ink leading-snug">
           Network Infrastructure, Systems &amp; Security
         </h3>
       </div>
       <button
         type="button"
         onclick="closeMascallnetModal()"
-        class="p-2 text-primary-400 hover:text-sky-400 hover:bg-sky-500/10 rounded-lg transition-colors flex-shrink-0 cursor-pointer"
+        class="p-2 text-muted hover:text-brass rounded transition-colors flex-shrink-0 cursor-pointer"
         aria-label="Close modal"
       >
         <X class="w-5 h-5" />
@@ -469,34 +391,34 @@ function cleanExcerpt(excerpt) {
     </div>
 
     <!-- Body Content -->
-    <div class="space-y-4 text-sm sm:text-base text-primary-200 leading-relaxed">
-      <p class="text-primary-300 font-medium">
+    <div class="space-y-4 text-sm sm:text-base text-ink-2 leading-relaxed">
+      <p class="text-ink font-medium">
         As a Network Administrator, I was responsible for managing core network and server infrastructure while strengthening the organization’s security posture and supporting business critical technology platforms.
       </p>
 
-      <ul class="space-y-3 text-primary-300">
+      <ul class="space-y-3 text-ink-2">
         <li class="flex items-start gap-3">
-          <span class="text-sky-400 font-bold text-base leading-none mt-1">▸</span>
+          <span class="text-brass font-bold text-base leading-none mt-1">▸</span>
           <span>Architected and managed LAN/WAN infrastructure with a focus on availability, performance, reliability, and audit compliance.</span>
         </li>
         <li class="flex items-start gap-3">
-          <span class="text-sky-400 font-bold text-base leading-none mt-1">▸</span>
+          <span class="text-brass font-bold text-base leading-none mt-1">▸</span>
           <span>Administered Windows and Linux servers supporting business critical applications and core IT services.</span>
         </li>
         <li class="flex items-start gap-3">
-          <span class="text-sky-400 font-bold text-base leading-none mt-1">▸</span>
+          <span class="text-brass font-bold text-base leading-none mt-1">▸</span>
           <span>Conducted security reviews and vulnerability assessments using OpenVAS and OWASP ZAP, with security practices aligned to OWASP principles.</span>
         </li>
         <li class="flex items-start gap-3">
-          <span class="text-sky-400 font-bold text-base leading-none mt-1">▸</span>
+          <span class="text-brass font-bold text-base leading-none mt-1">▸</span>
           <span>Managed FortiGate firewall policies, network access controls, and security configurations based on operational requirements.</span>
         </li>
         <li class="flex items-start gap-3">
-          <span class="text-sky-400 font-bold text-base leading-none mt-1">▸</span>
+          <span class="text-brass font-bold text-base leading-none mt-1">▸</span>
           <span>Supported core infrastructure for MySQL, Apache, VoIP/SIP, and dialer platforms.</span>
         </li>
         <li class="flex items-start gap-3">
-          <span class="text-sky-400 font-bold text-base leading-none mt-1">▸</span>
+          <span class="text-brass font-bold text-base leading-none mt-1">▸</span>
           <span>Led and mentored the end user support team, improving escalation handling, troubleshooting, and overall service quality.</span>
         </li>
       </ul>
@@ -506,22 +428,22 @@ function cleanExcerpt(excerpt) {
   <!-- Satya Microcapital Career Details Modal -->
   <dialog
     id="satya-modal"
-    class="w-[92vw] max-w-2xl max-h-[85vh] overflow-y-auto bg-primary-900/95 dark:bg-primary-950/95 text-primary-100 border border-primary-700/80 rounded-2xl p-6 sm:p-8 backdrop-blur-xl shadow-2xl backdrop:bg-slate-950/80 backdrop:backdrop-blur-sm m-auto"
+    class="w-[92vw] max-w-2xl max-h-[85vh] overflow-y-auto bg-surface text-ink border border-line rounded p-6 sm:p-8 backdrop:bg-black/75 backdrop:backdrop-blur-sm m-auto"
   >
     <!-- Header -->
-    <div class="flex items-start justify-between gap-4 pb-4 mb-4 border-b border-primary-800">
+    <div class="flex items-start justify-between gap-4 pb-4 mb-5 border-b border-line">
       <div>
-        <span class="font-mono text-xs font-semibold text-sky-400 uppercase tracking-wider bg-sky-500/10 border border-sky-500/20 px-2.5 py-0.5 rounded-full inline-block mb-2">
+        <span class="font-mono text-xs text-brass uppercase tracking-[0.14em] inline-block mb-2">
           Satya Microcapital Ltd · 2017–2019
         </span>
-        <h3 class="text-xl sm:text-2xl font-bold text-white leading-snug">
+        <h3 class="font-serif text-xl sm:text-2xl font-medium text-ink leading-snug">
           IT Infrastructure, Network Security &amp; Endpoint Management
         </h3>
       </div>
       <button
         type="button"
         onclick="closeSatyaModal()"
-        class="p-2 text-primary-400 hover:text-sky-400 hover:bg-sky-500/10 rounded-lg transition-colors flex-shrink-0 cursor-pointer"
+        class="p-2 text-muted hover:text-brass rounded transition-colors flex-shrink-0 cursor-pointer"
         aria-label="Close modal"
       >
         <X class="w-5 h-5" />
@@ -529,34 +451,34 @@ function cleanExcerpt(excerpt) {
     </div>
 
     <!-- Body Content -->
-    <div class="space-y-4 text-sm sm:text-base text-primary-200 leading-relaxed">
-      <p class="text-primary-300 font-medium">
+    <div class="space-y-4 text-sm sm:text-base text-ink-2 leading-relaxed">
+      <p class="text-ink font-medium">
         As an Assistant Manager, I managed core IT infrastructure and security operations across multiple branches, with a focus on network security, endpoint protection, systems administration, and service continuity.
       </p>
 
-      <ul class="space-y-3 text-primary-300">
+      <ul class="space-y-3 text-ink-2">
         <li class="flex items-start gap-3">
-          <span class="text-sky-400 font-bold text-base leading-none mt-1">▸</span>
+          <span class="text-brass font-bold text-base leading-none mt-1">▸</span>
           <span>Administered Windows Server 2016, including Active Directory, DNS, and DHCP services.</span>
         </li>
         <li class="flex items-start gap-3">
-          <span class="text-sky-400 font-bold text-base leading-none mt-1">▸</span>
+          <span class="text-brass font-bold text-base leading-none mt-1">▸</span>
           <span>Designed and managed network security using Cyberoam firewalls, VPNs, and access control policies.</span>
         </li>
         <li class="flex items-start gap-3">
-          <span class="text-sky-400 font-bold text-base leading-none mt-1">▸</span>
+          <span class="text-brass font-bold text-base leading-none mt-1">▸</span>
           <span>Implemented endpoint security, Data Loss Prevention controls, and encryption policies to strengthen information security.</span>
         </li>
         <li class="flex items-start gap-3">
-          <span class="text-sky-400 font-bold text-base leading-none mt-1">▸</span>
+          <span class="text-brass font-bold text-base leading-none mt-1">▸</span>
           <span>Led the rollout of Scalefusion MDM while managing Linux servers and backup infrastructure.</span>
         </li>
         <li class="flex items-start gap-3">
-          <span class="text-sky-400 font-bold text-base leading-none mt-1">▸</span>
+          <span class="text-brass font-bold text-base leading-none mt-1">▸</span>
           <span>Maintained the stability, availability, and continuity of IT services across multiple branches.</span>
         </li>
         <li class="flex items-start gap-3">
-          <span class="text-sky-400 font-bold text-base leading-none mt-1">▸</span>
+          <span class="text-brass font-bold text-base leading-none mt-1">▸</span>
           <span>Supported day to day infrastructure operations, troubleshooting, and security requirements across the organization.</span>
         </li>
       </ul>
@@ -566,22 +488,22 @@ function cleanExcerpt(excerpt) {
   <!-- Onicra Career Details Modal -->
   <dialog
     id="onicra-modal"
-    class="w-[92vw] max-w-2xl max-h-[85vh] overflow-y-auto bg-primary-900/95 dark:bg-primary-950/95 text-primary-100 border border-primary-700/80 rounded-2xl p-6 sm:p-8 backdrop-blur-xl shadow-2xl backdrop:bg-slate-950/80 backdrop:backdrop-blur-sm m-auto"
+    class="w-[92vw] max-w-2xl max-h-[85vh] overflow-y-auto bg-surface text-ink border border-line rounded p-6 sm:p-8 backdrop:bg-black/75 backdrop:backdrop-blur-sm m-auto"
   >
     <!-- Header -->
-    <div class="flex items-start justify-between gap-4 pb-4 mb-4 border-b border-primary-800">
+    <div class="flex items-start justify-between gap-4 pb-4 mb-5 border-b border-line">
       <div>
-        <span class="font-mono text-xs font-semibold text-sky-400 uppercase tracking-wider bg-sky-500/10 border border-sky-500/20 px-2.5 py-0.5 rounded-full inline-block mb-2">
+        <span class="font-mono text-xs text-brass uppercase tracking-[0.14em] inline-block mb-2">
           Onicra Credit Rating Agency of India Ltd · 2012–2017
         </span>
-        <h3 class="text-xl sm:text-2xl font-bold text-white leading-snug">
+        <h3 class="font-serif text-xl sm:text-2xl font-medium text-ink leading-snug">
           IT Infrastructure, Systems &amp; Technical Leadership
         </h3>
       </div>
       <button
         type="button"
         onclick="closeOnicraModal()"
-        class="p-2 text-primary-400 hover:text-sky-400 hover:bg-sky-500/10 rounded-lg transition-colors flex-shrink-0 cursor-pointer"
+        class="p-2 text-muted hover:text-brass rounded transition-colors flex-shrink-0 cursor-pointer"
         aria-label="Close modal"
       >
         <X class="w-5 h-5" />
@@ -589,30 +511,30 @@ function cleanExcerpt(excerpt) {
     </div>
 
     <!-- Body Content -->
-    <div class="space-y-4 text-sm sm:text-base text-primary-200 leading-relaxed">
-      <p class="text-primary-300 font-medium">
+    <div class="space-y-4 text-sm sm:text-base text-ink-2 leading-relaxed">
+      <p class="text-ink font-medium">
         As a Technical Lead, I managed core IT infrastructure and supported the organization’s day to day technology operations, while taking responsibility for infrastructure deployment, access management, and technical support.
       </p>
 
-      <ul class="space-y-3 text-primary-300">
+      <ul class="space-y-3 text-ink-2">
         <li class="flex items-start gap-3">
-          <span class="text-sky-400 font-bold text-base leading-none mt-1">▸</span>
+          <span class="text-brass font-bold text-base leading-none mt-1">▸</span>
           <span>Led the installation, configuration, and administration of servers, endpoints, and network infrastructure.</span>
         </li>
         <li class="flex items-start gap-3">
-          <span class="text-sky-400 font-bold text-base leading-none mt-1">▸</span>
+          <span class="text-brass font-bold text-base leading-none mt-1">▸</span>
           <span>Managed user access controls, shared resources, enterprise hardware, and core IT services.</span>
         </li>
         <li class="flex items-start gap-3">
-          <span class="text-sky-400 font-bold text-base leading-none mt-1">▸</span>
+          <span class="text-brass font-bold text-base leading-none mt-1">▸</span>
           <span>Supervised the system support team, coordinating technical operations and ensuring timely issue resolution.</span>
         </li>
         <li class="flex items-start gap-3">
-          <span class="text-sky-400 font-bold text-base leading-none mt-1">▸</span>
+          <span class="text-brass font-bold text-base leading-none mt-1">▸</span>
           <span>Maintained the stability and availability of IT infrastructure supporting day to day business operations.</span>
         </li>
         <li class="flex items-start gap-3">
-          <span class="text-sky-400 font-bold text-base leading-none mt-1">▸</span>
+          <span class="text-brass font-bold text-base leading-none mt-1">▸</span>
           <span>Provided technical guidance and troubleshooting support for infrastructure, systems, and end user requirements.</span>
         </li>
       </ul>
@@ -636,15 +558,8 @@ function cleanExcerpt(excerpt) {
   .animate-fade-in-up {
     animation: fadeInUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
   }
-  @supports (-webkit-text-stroke: 1px) {
-    .hero-watermark {
-      -webkit-text-stroke: 1.5px rgba(56, 189, 248, 0.25);
-      color: transparent !important;
-    }
-  }
   @media (prefers-reduced-motion: reduce) {
-    .animate-fade-in-up,
-    .hero-watermark {
+    .animate-fade-in-up {
       animation: none !important;
       opacity: 1 !important;
       transform: none !important;
