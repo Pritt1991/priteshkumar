@@ -26,7 +26,8 @@ export default {
   theme: {
     extend: {
       fontFamily: {
-        sans: ['Plus Jakarta Sans', 'Inter', 'system-ui', 'sans-serif'],
+        sans: ['Inter', 'system-ui', 'sans-serif'],
+        serif: ['Bodoni Moda', 'Georgia', 'serif'],
         mono: ['JetBrains Mono', 'Fira Code', 'monospace'],
       },
       colors: {
@@ -57,6 +58,17 @@ export default {
           500: '#f59e0b', // Hero pill dot highlight
           600: '#d97706',
         },
+        canvas: 'rgb(var(--c-canvas) / <alpha-value>)',
+        surface: 'rgb(var(--c-surface) / <alpha-value>)',
+        'surface-2': 'rgb(var(--c-surface-2) / <alpha-value>)',
+        line: 'rgb(var(--c-line) / <alpha-value>)',
+        'line-strong': 'rgb(var(--c-line-strong) / <alpha-value>)',
+        ink: 'rgb(var(--c-ink) / <alpha-value>)',
+        'ink-2': 'rgb(var(--c-ink-2) / <alpha-value>)',
+        muted: 'rgb(var(--c-muted) / <alpha-value>)',
+        brass: 'rgb(var(--c-brass) / <alpha-value>)',
+        'brass-hover': 'rgb(var(--c-brass-hover) / <alpha-value>)',
+        'on-brass': 'rgb(var(--c-on-brass) / <alpha-value>)',
       },
     },
   },

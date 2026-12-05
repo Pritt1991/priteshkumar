@@ -56,7 +56,7 @@ const ogImage = new URL(image, Astro.site || 'https://priteshkumar.com');
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..900;1,6..96,400..900&family=DM+Serif+Display&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,500;0,6..96,700;1,6..96,500;1,6..96,700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 
   <script is:inline>
     // Dark mode: check localStorage or system preference before render
@@ -71,8 +71,34 @@ const ogImage = new URL(image, Astro.site || 'https://priteshkumar.com');
   </script>
 
   <style is:global>
+    :root {
+      --c-canvas: 246 243 236;
+      --c-surface: 255 255 255;
+      --c-surface-2: 239 234 224;
+      --c-line: 220 214 202;
+      --c-line-strong: 207 200 186;
+      --c-ink: 22 32 46;
+      --c-ink-2: 74 83 97;
+      --c-muted: 91 100 114;
+      --c-brass: 154 90 10;
+      --c-brass-hover: 110 63 5;
+      --c-on-brass: 255 255 255;
+    }
+    .dark {
+      --c-canvas: 14 13 11;
+      --c-surface: 26 23 20;
+      --c-surface-2: 21 19 15;
+      --c-line: 42 39 34;
+      --c-line-strong: 58 54 47;
+      --c-ink: 243 238 228;
+      --c-ink-2: 181 175 163;
+      --c-muted: 163 158 147;
+      --c-brass: 232 163 61;
+      --c-brass-hover: 245 194 122;
+      --c-on-brass: 14 13 11;
+    }
     body {
-      font-family: 'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, sans-serif;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
     }
     p {
       line-height: 1.4;
