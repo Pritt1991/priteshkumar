@@ -7,28 +7,25 @@ const navLinks = [
 const currentPath = Astro.url.pathname;
 ---
 
-<header class="sticky top-4 z-50 max-w-max mx-auto px-4 sm:px-6 rounded-full backdrop-blur-xl bg-primary-900/90 border border-primary-800/80 shadow-2xl transition-all duration-300">
-  <div class="h-12 sm:h-14 flex items-center gap-3 sm:gap-6">
-    <!-- Status Dot Indicator (Logo mark) -->
-    <a href="/" class="flex items-center gap-2 p-1.5 rounded-full hover:bg-primary-800/60 transition-colors" aria-label="About Me">
-      <span class="relative flex h-3 w-3">
-        <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-        <span class="relative inline-flex rounded-full h-3 w-3 bg-emerald-500"></span>
-      </span>
+<header class="sticky top-0 z-50 w-full bg-canvas/90 backdrop-blur-md border-b border-line transition-colors duration-300">
+  <div class="max-w-[1160px] mx-auto px-6 sm:px-10 h-16 flex items-center justify-between">
+    <!-- Brand Mark -->
+    <a href="/" class="font-serif font-bold text-[22px] text-ink tracking-tight hover:text-brass transition-colors" aria-label="Pritesh Kumar — Home">
+      P.K.
     </a>
 
     <!-- Navigation Links [About Me, Blog, Theme Toggle] -->
-    <div class="flex items-center gap-1.5 sm:gap-3 text-xs sm:text-sm font-medium">
+    <nav class="flex items-center gap-5 sm:gap-8 text-sm font-medium" aria-label="Main navigation">
       {navLinks.map(link => {
         const isActive = currentPath === link.href || (link.href !== '/' && currentPath.startsWith(link.href));
         return (
           <a
             href={link.href}
             class:list={[
-              'transition-all duration-200 px-3.5 py-1.5 rounded-full',
+              'py-1 transition-colors duration-200',
               isActive
-                ? 'text-sky-400 bg-sky-500/20 border border-sky-500/30 font-semibold'
-                : 'text-primary-300 hover:text-white hover:bg-primary-800/60'
+                ? 'text-ink border-b border-brass'
+                : 'text-ink-2 hover:text-ink'
             ]}
           >
             {link.label}
@@ -40,16 +37,16 @@ const currentPath = Astro.url.pathname;
       <button
         id="theme-toggle"
         aria-label="Toggle dark mode"
-        class="p-1.5 sm:p-2 rounded-full text-primary-300 hover:text-white hover:bg-primary-800/60 transition-all duration-300 transform active:scale-95 group ml-1"
+        class="w-10 h-10 flex items-center justify-center rounded-full border border-line-strong text-ink-2 hover:text-ink hover:border-ink transition-colors duration-200 group"
       >
-        <svg id="sun-icon" class="w-4 h-4 sm:w-5 sm:h-5 hidden dark:block transition-transform duration-500 ease-in-out group-hover:rotate-45" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <svg id="sun-icon" class="w-4 h-4 hidden dark:block transition-transform duration-500 ease-in-out group-hover:rotate-45" fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/>
         </svg>
-        <svg id="moon-icon" class="w-4 h-4 sm:w-5 sm:h-5 block dark:hidden transition-transform duration-500 ease-in-out group-hover:-rotate-12" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <svg id="moon-icon" class="w-4 h-4 block dark:hidden transition-transform duration-500 ease-in-out group-hover:-rotate-12" fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 24.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/>
         </svg>
       </button>
-    </div>
+    </nav>
   </div>
 </header>
 
