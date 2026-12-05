@@ -68,51 +68,34 @@ function cleanExcerpt(excerpt) {
 <Layout>
   <Nav />
   <main class="flex-1">
-    <!-- Hero Section (Aver Theme Pattern) -->
-    <!-- Background Options:
-         Option A (Active): bg-gradient-to-b from-[#0f1729] to-[#1a2138] (Charcoal-Navy with depth)
-         Option B (Alternate): bg-gradient-to-br from-[#101820] via-[#16232b] to-[#0d1620] (Slate-Teal undertone)
-         Option C (Alternate): bg-gradient-to-b from-[#0a0f1d] via-[#0f172a] to-[#141c33] (Deep Royal Navy)
-    -->
-    <section class="pt-20 pb-20 relative overflow-hidden bg-gradient-to-b from-[#0f1729] to-[#1a2138] text-white -mt-20">
-      <!-- Decorative Outlined Stroke Text Behind Content -->
-      <div class="absolute inset-0 flex items-center justify-center pointer-events-none select-none overflow-hidden" aria-hidden="true">
-        <span id="hero-watermark" class="hero-watermark font-['Big_Shoulders_Display'] text-[15vw] font-black uppercase tracking-widest hidden sm:block text-sky-500/10 opacity-25 whitespace-nowrap will-change-transform transition-transform duration-75 ease-out">
-          INFRASTRUCTURE &amp; SECURITY
-        </span>
-      </div>
+    <!-- Hero Section -->
+    <section class="py-16 sm:py-24 bg-canvas text-ink">
+      <div class="max-w-[1160px] mx-auto px-6 sm:px-10 text-center animate-fade-in-up motion-reduce:animate-none">
+        <!-- Mono Kicker -->
+        <p class="font-mono text-xs sm:text-[13px] uppercase tracking-[0.14em] text-brass mb-8">
+          {site.tagline}
+        </p>
 
-      <!-- Hero Content Container -->
-      <div class="max-w-6xl mx-auto px-6 w-full pt-20 relative z-10 text-center animate-fade-in-up motion-reduce:animate-none">
-        <!-- Tagline Pill Badge -->
-        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-sky-500/10 border border-sky-500/20 text-sky-400 font-mono text-xs font-semibold uppercase tracking-wider mb-8">
-          <span class="text-amber-500">⚡</span> {site.tagline}
-        </div>
-
-        <!-- Name + Photo Layout Heading (Font: Bodoni Moda; Alternates: font-['Playfair_Display'] / font-['DM_Serif_Display']) -->
-        <h1 class="font-['Bodoni_Moda'] font-medium uppercase tracking-wider text-4xl sm:text-6xl md:text-7xl lg:text-8xl xl:text-[6.5rem] text-white flex flex-col sm:flex-row items-center justify-center gap-2 sm:gap-4 mb-6 leading-none">
-          <span>PRITESH</span>
-          <!-- Circular Photo (~110-130px) with Cyan Ring & Sparkle Accent -->
-          <div class="relative inline-block my-2 sm:my-0 mx-1 sm:mx-3 group flex-shrink-0">
-            <div class="w-20 h-20 sm:w-24 sm:h-24 md:w-28 md:h-28 lg:w-32 lg:h-32 rounded-full overflow-hidden border-2 border-sky-400/80 shadow-2xl shadow-sky-500/30 group-hover:scale-105 transition-transform duration-500">
-              <Image src={priteshImg} alt="Pritesh Kumar" class="w-full h-full object-cover" width={320} height={320} loading="eager" />
-            </div>
-            <Sparkles class="w-5 h-5 sm:w-6 sm:h-6 text-sky-400 absolute -top-1 -right-1 animate-pulse motion-reduce:animate-none drop-shadow-md" />
-          </div>
-          <span>KUMAR</span>
+        <!-- Name + Photo Layout Heading -->
+        <h1 class="font-serif font-medium text-[clamp(56px,10vw,136px)] leading-[0.95] tracking-tight text-ink flex flex-col md:flex-row items-center justify-center gap-4 md:gap-6 mb-8">
+          <span>Pritesh</span>
+          <span class="relative inline-block w-[132px] h-[132px] rounded-full overflow-hidden border-2 border-brass flex-shrink-0">
+            <Image src={priteshImg} alt="Pritesh Kumar" class="w-full h-full object-cover" width={320} height={320} loading="eager" />
+          </span>
+          <span class="italic text-brass">Kumar</span>
         </h1>
 
-        <!-- Tagline Copy -->
-        <p class="max-w-[620px] mx-auto font-sans font-normal tracking-wide text-base sm:text-lg md:text-xl text-primary-300 leading-relaxed mb-10">
+        <!-- Lead Copy -->
+        <p class="max-w-[600px] mx-auto font-sans font-normal text-[19px] sm:text-[20px] text-ink-2 leading-[1.7] mb-10">
           I'm {site.name}, an IT Infrastructure, Network, Security and Cloud professional with 14+ years of experience working with enterprise technology environments.
         </p>
 
         <!-- Action Buttons -->
         <div class="flex flex-wrap items-center justify-center gap-4">
-          <a href="/blog" class="px-7 py-3.5 bg-gradient-to-r from-sky-600 via-sky-500 to-cyan-500 hover:from-sky-500 hover:to-cyan-400 text-white font-semibold text-sm rounded-xl shadow-lg shadow-sky-500/25 hover:shadow-sky-500/40 hover:scale-[1.02] hover:-translate-y-0.5 transition-all duration-300 motion-reduce:hover:translate-y-0 motion-reduce:hover:scale-100">
-            Read My Articles →
+          <a href="/blog" class="px-6 py-3.5 rounded-full bg-ink text-canvas text-[15px] font-medium hover:opacity-90 transition-opacity duration-200">
+            Read My Articles
           </a>
-          <a href="#about" class="px-7 py-3.5 border border-primary-700/80 hover:border-sky-400/60 bg-primary-900/60 backdrop-blur-sm text-primary-200 font-semibold text-sm rounded-xl hover:scale-[1.02] hover:-translate-y-0.5 transition-all duration-300 motion-reduce:hover:translate-y-0 motion-reduce:hover:scale-100">
+          <a href="#about" class="px-6 py-3.5 rounded-full border border-line-strong text-ink text-[15px] font-medium hover:border-ink transition-colors duration-200">
             More About Me
           </a>
         </div>
