@@ -211,12 +211,12 @@ function cleanExcerpt(excerpt) {
             {featuredArticle && (
               <article class="bg-surface border border-line rounded p-5 transition-colors duration-200 group cursor-pointer flex flex-col justify-between" onclick={`window.location.href='/blog/${featuredArticle.slug}'`}>
                 <div>
-                  <div class="aspect-[4/3] bg-surface-2 border border-line rounded mb-5 overflow-hidden">
+                  <div class="aspect-[16/10] bg-surface-2 border border-line rounded mb-5 overflow-hidden">
                     {featuredArticle.featuredImage ? (
                       <img
                         src={featuredArticle.featuredImage}
                         alt={featuredArticle.title}
-                        class="w-full h-full object-cover"
+                        class="w-full h-full object-contain"
                         loading="lazy"
                       />
                     ) : (
@@ -238,12 +238,12 @@ function cleanExcerpt(excerpt) {
             {latestArticles.map(article => (
               <article class="bg-surface border border-line rounded p-5 transition-colors duration-200 group cursor-pointer flex flex-col justify-between" onclick={`window.location.href='/blog/${article.slug}'`}>
                 <div>
-                  <div class="aspect-[4/3] bg-surface-2 border border-line rounded mb-5 overflow-hidden">
+                  <div class="aspect-[16/10] bg-surface-2 border border-line rounded mb-5 overflow-hidden">
                     {article.featuredImage ? (
                       <img
                         src={article.featuredImage}
                         alt={article.title}
-                        class="w-full h-full object-cover"
+                        class="w-full h-full object-contain"
                         loading="lazy"
                       />
                     ) : (

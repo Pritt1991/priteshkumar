@@ -353,13 +353,13 @@ if (inList) {
         </div>
       </div>
 
-      <!-- Featured Image (960px, 21:9) -->
+      <!-- Featured Image (960px, uncropped) -->
       {article.featuredImage && (
-        <div class="max-w-[960px] mx-auto mb-12 aspect-[21/9] bg-surface-2 border border-line rounded overflow-hidden">
+        <div class="max-w-[960px] mx-auto mb-12 bg-surface-2 border border-line rounded overflow-hidden">
           <img
             src={article.featuredImage}
             alt={article.title}
-            class="w-full h-full object-cover"
+            class="w-full max-h-[650px] h-auto object-contain mx-auto block"
             loading="eager"
           />
         </div>
